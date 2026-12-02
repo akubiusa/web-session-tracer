@@ -87,10 +87,13 @@ export function computeChangeLevel(raw: RawDomChange): MutationLevel {
   )
     return 1
 
-  if (raw.mutationType === 'attributes' && raw.attributeName !== null) {
-    if (VISIBLE_ATTRS.has(raw.attributeName)) return 3
-    if (raw.attributeName.startsWith('aria-')) return 3
-  }
+  if (
+    raw.mutationType === 'attributes' &&
+    raw.attributeName !== null &&
+    (VISIBLE_ATTRS.has(raw.attributeName) ||
+      raw.attributeName.startsWith('aria-'))
+  )
+    return 3
 
   if (raw.mutationType === 'childList') {
     if (isTextOnlyNodes(allNodes)) return 2
