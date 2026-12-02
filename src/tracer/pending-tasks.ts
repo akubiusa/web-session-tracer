@@ -20,7 +20,7 @@ export class PendingTasks {
     }
     this.tasks.add(promise)
     // Not `.finally()`: its derived promise would reject unhandled.
-    promise.then(remove, remove)
+    promise.then(remove).catch(remove)
     return promise
   }
 
